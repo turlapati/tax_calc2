@@ -1,0 +1,390 @@
+{
+  "year": 2026,
+  "version": "2026.1.0",
+  "lastUpdated": "2026-12-24",
+  "federal": {
+    "single": [
+      { "rate": 0.10, "maxIncome": 12400 },
+      { "rate": 0.12, "maxIncome": 50400 },
+      { "rate": 0.22, "maxIncome": 105700 },
+      { "rate": 0.24, "maxIncome": 201775 },
+      { "rate": 0.32, "maxIncome": 256225 },
+      { "rate": 0.35, "maxIncome": 640600 },
+      { "rate": 0.37, "maxIncome": -1 }
+    ],
+    "marriedJointly": [
+      { "rate": 0.10, "maxIncome": 24800 },
+      { "rate": 0.12, "maxIncome": 100800 },
+      { "rate": 0.22, "maxIncome": 211400 },
+      { "rate": 0.24, "maxIncome": 403550 },
+      { "rate": 0.32, "maxIncome": 512450 },
+      { "rate": 0.35, "maxIncome": 768700 },
+      { "rate": 0.37, "maxIncome": -1 }
+    ],
+    "marriedSeparately": [
+      { "rate": 0.10, "maxIncome": 12400 },
+      { "rate": 0.12, "maxIncome": 50400 },
+      { "rate": 0.22, "maxIncome": 105700 },
+      { "rate": 0.24, "maxIncome": 201775 },
+      { "rate": 0.32, "maxIncome": 256225 },
+      { "rate": 0.35, "maxIncome": 384350 },
+      { "rate": 0.37, "maxIncome": -1 }
+    ],
+    "headOfHousehold": [
+      { "rate": 0.10, "maxIncome": 17700 },
+      { "rate": 0.12, "maxIncome": 67450 },
+      { "rate": 0.22, "maxIncome": 105700 },
+      { "rate": 0.24, "maxIncome": 201750 },
+      { "rate": 0.32, "maxIncome": 256200 },
+      { "rate": 0.35, "maxIncome": 640600 },
+      { "rate": 0.37, "maxIncome": -1 }
+    ]
+  },
+  "state": {
+    "AL": [
+      { "rate": 0.02, "maxIncome": 500 },
+      { "rate": 0.04, "maxIncome": 3000 },
+      { "rate": 0.05, "maxIncome": -1 }
+    ],
+    "AK": [],
+    "AZ": [{ "rate": 0.025, "maxIncome": -1 }],
+    "AR": [
+      { "rate": 0.02, "maxIncome": 4600 },
+      { "rate": 0.037, "maxIncome": -1 }
+    ],
+    "CA": [
+      { "rate": 0.01, "maxIncome": 11456 },
+      { "rate": 0.02, "maxIncome": 27157 },
+      { "rate": 0.04, "maxIncome": 42861 },
+      { "rate": 0.06, "maxIncome": 59498 },
+      { "rate": 0.08, "maxIncome": 75197 },
+      { "rate": 0.093, "maxIncome": 384109 },
+      { "rate": 0.103, "maxIncome": 460927 },
+      { "rate": 0.113, "maxIncome": 768213 },
+      { "rate": 0.123, "maxIncome": 1000000 },
+      { "rate": 0.133, "maxIncome": -1 }
+    ],
+    "CO": [{ "rate": 0.044, "maxIncome": -1 }],
+    "CT": [
+      { "rate": 0.02, "maxIncome": 10000 },
+      { "rate": 0.045, "maxIncome": 50000 },
+      { "rate": 0.055, "maxIncome": 100000 },
+      { "rate": 0.06, "maxIncome": 200000 },
+      { "rate": 0.065, "maxIncome": 250000 },
+      { "rate": 0.069, "maxIncome": 500000 },
+      { "rate": 0.0699, "maxIncome": -1 }
+    ],
+    "DE": [
+      { "rate": 0.022, "maxIncome": 5000 },
+      { "rate": 0.039, "maxIncome": 10000 },
+      { "rate": 0.048, "maxIncome": 20000 },
+      { "rate": 0.052, "maxIncome": 25000 },
+      { "rate": 0.0555, "maxIncome": 60000 },
+      { "rate": 0.066, "maxIncome": -1 }
+    ],
+    "DC": [
+      { "rate": 0.04, "maxIncome": 10000 },
+      { "rate": 0.06, "maxIncome": 40000 },
+      { "rate": 0.065, "maxIncome": 60000 },
+      { "rate": 0.085, "maxIncome": 250000 },
+      { "rate": 0.0925, "maxIncome": 500000 },
+      { "rate": 0.0975, "maxIncome": 1000000 },
+      { "rate": 0.1075, "maxIncome": -1 }
+    ],
+    "FL": [],
+    "GA": [{ "rate": 0.0499, "maxIncome": -1 }],
+    "HI": [
+      { "rate": 0.014, "maxIncome": 9600 },
+      { "rate": 0.032, "maxIncome": 14400 },
+      { "rate": 0.055, "maxIncome": 19200 },
+      { "rate": 0.064, "maxIncome": 24000 },
+      { "rate": 0.068, "maxIncome": 36000 },
+      { "rate": 0.072, "maxIncome": 48000 },
+      { "rate": 0.076, "maxIncome": 125000 },
+      { "rate": 0.079, "maxIncome": 175000 },
+      { "rate": 0.0825, "maxIncome": 225000 },
+      { "rate": 0.09, "maxIncome": 275000 },
+      { "rate": 0.10, "maxIncome": 325000 },
+      { "rate": 0.11, "maxIncome": -1 }
+    ],
+    "ID": [
+      { "rate": 0, "maxIncome": 4811 },
+      { "rate": 0.053, "maxIncome": -1 }
+    ],
+    "IL": [{ "rate": 0.0495, "maxIncome": -1 }],
+    "IN": [{ "rate": 0.0295, "maxIncome": -1 }],
+    "IA": [{ "rate": 0.038, "maxIncome": -1 }],
+    "KS": [
+      { "rate": 0.052, "maxIncome": 23000 },
+      { "rate": 0.0558, "maxIncome": -1 }
+    ],
+    "KY": [{ "rate": 0.035, "maxIncome": -1 }],
+    "LA": [{ "rate": 0.03, "maxIncome": -1 }],
+    "ME": [
+      { "rate": 0.058, "maxIncome": 27400 },
+      { "rate": 0.0675, "maxIncome": 64850 },
+      { "rate": 0.0715, "maxIncome": 1000000 },
+      { "rate": 0.0915, "maxIncome": -1 }
+    ],
+    "MD": [
+      { "rate": 0.02, "maxIncome": 1000 },
+      { "rate": 0.03, "maxIncome": 2000 },
+      { "rate": 0.04, "maxIncome": 3000 },
+      { "rate": 0.0475, "maxIncome": 100000 },
+      { "rate": 0.05, "maxIncome": 125000 },
+      { "rate": 0.0525, "maxIncome": 150000 },
+      { "rate": 0.055, "maxIncome": 250000 },
+      { "rate": 0.0575, "maxIncome": 500000 },
+      { "rate": 0.0625, "maxIncome": 1000000 },
+      { "rate": 0.065, "maxIncome": -1 }
+    ],
+    "MA": [
+      { "rate": 0.05, "maxIncome": 1107750 },
+      { "rate": 0.09, "maxIncome": -1 }
+    ],
+    "MI": [{ "rate": 0.0425, "maxIncome": -1 }],
+    "MN": [
+      { "rate": 0.0535, "maxIncome": 33310 },
+      { "rate": 0.068, "maxIncome": 109430 },
+      { "rate": 0.0785, "maxIncome": 203150 },
+      { "rate": 0.0985, "maxIncome": -1 }
+    ],
+    "MS": [
+      { "rate": 0, "maxIncome": 10000 },
+      { "rate": 0.04, "maxIncome": -1 }
+    ],
+    "MO": [
+      { "rate": 0, "maxIncome": 1348 },
+      { "rate": 0.02, "maxIncome": 2696 },
+      { "rate": 0.025, "maxIncome": 4044 },
+      { "rate": 0.03, "maxIncome": 5392 },
+      { "rate": 0.035, "maxIncome": 6740 },
+      { "rate": 0.04, "maxIncome": 8088 },
+      { "rate": 0.045, "maxIncome": 9436 },
+      { "rate": 0.047, "maxIncome": -1 }
+    ],
+    "MT": [
+      { "rate": 0.047, "maxIncome": 47500 },
+      { "rate": 0.0565, "maxIncome": -1 }
+    ],
+    "NE": [
+      { "rate": 0.0246, "maxIncome": 4130 },
+      { "rate": 0.0351, "maxIncome": 24760 },
+      { "rate": 0.0455, "maxIncome": -1 }
+    ],
+    "NV": [],
+    "NH": [],
+    "NJ": [
+      { "rate": 0.014, "maxIncome": 20000 },
+      { "rate": 0.0175, "maxIncome": 35000 },
+      { "rate": 0.035, "maxIncome": 40000 },
+      { "rate": 0.05525, "maxIncome": 75000 },
+      { "rate": 0.0637, "maxIncome": 500000 },
+      { "rate": 0.0897, "maxIncome": 1000000 },
+      { "rate": 0.1075, "maxIncome": -1 }
+    ],
+    "NM": [
+      { "rate": 0.015, "maxIncome": 5500 },
+      { "rate": 0.032, "maxIncome": 16500 },
+      { "rate": 0.043, "maxIncome": 33500 },
+      { "rate": 0.047, "maxIncome": 66500 },
+      { "rate": 0.049, "maxIncome": 210000 },
+      { "rate": 0.059, "maxIncome": -1 }
+    ],
+    "NY": [
+      { "rate": 0.039, "maxIncome": 8500 },
+      { "rate": 0.044, "maxIncome": 11700 },
+      { "rate": 0.0515, "maxIncome": 13900 },
+      { "rate": 0.054, "maxIncome": 80650 },
+      { "rate": 0.059, "maxIncome": 215400 },
+      { "rate": 0.0685, "maxIncome": 1077550 },
+      { "rate": 0.0965, "maxIncome": 5000000 },
+      { "rate": 0.103, "maxIncome": 25000000 },
+      { "rate": 0.109, "maxIncome": -1 }
+    ],
+    "NC": [{ "rate": 0.0399, "maxIncome": -1 }],
+    "ND": [
+      { "rate": 0, "maxIncome": 49575 },
+      { "rate": 0.0195, "maxIncome": 250400 },
+      { "rate": 0.025, "maxIncome": -1 }
+    ],
+    "OH": [
+      { "rate": 0, "maxIncome": 26050 },
+      { "rate": 0.0275, "maxIncome": -1 }
+    ],
+    "OK": [
+      { "rate": 0, "maxIncome": 3750 },
+      { "rate": 0.025, "maxIncome": 4900 },
+      { "rate": 0.035, "maxIncome": 7200 },
+      { "rate": 0.045, "maxIncome": -1 }
+    ],
+    "OR": [
+      { "rate": 0.0475, "maxIncome": 4550 },
+      { "rate": 0.0675, "maxIncome": 11400 },
+      { "rate": 0.0875, "maxIncome": 125000 },
+      { "rate": 0.099, "maxIncome": -1 }
+    ],
+    "PA": [{ "rate": 0.0307, "maxIncome": -1 }],
+    "RI": [
+      { "rate": 0.0375, "maxIncome": 82050 },
+      { "rate": 0.0475, "maxIncome": 186450 },
+      { "rate": 0.0599, "maxIncome": -1 }
+    ],
+    "SC": [
+      { "rate": 0.0199, "maxIncome": 30000 },
+      { "rate": 0.0521, "maxIncome": -1 }
+    ],
+    "SD": [],
+    "TN": [],
+    "TX": [],
+    "UT": [{ "rate": 0.0445, "maxIncome": -1 }],
+    "VT": [
+      { "rate": 0.0335, "maxIncome": 49400 },
+      { "rate": 0.066, "maxIncome": 119700 },
+      { "rate": 0.076, "maxIncome": 249700 },
+      { "rate": 0.0875, "maxIncome": -1 }
+    ],
+    "VA": [
+      { "rate": 0.02, "maxIncome": 3000 },
+      { "rate": 0.03, "maxIncome": 5000 },
+      { "rate": 0.05, "maxIncome": 17000 },
+      { "rate": 0.0575, "maxIncome": -1 }
+    ],
+    "WA": [],
+    "WV": [
+      { "rate": 0.0211, "maxIncome": 10000 },
+      { "rate": 0.0281, "maxIncome": 25000 },
+      { "rate": 0.0316, "maxIncome": 40000 },
+      { "rate": 0.0422, "maxIncome": 60000 },
+      { "rate": 0.0458, "maxIncome": -1 }
+    ],
+    "WI": [
+      { "rate": 0.035, "maxIncome": 15110 },
+      { "rate": 0.044, "maxIncome": 51950 },
+      { "rate": 0.053, "maxIncome": 332720 },
+      { "rate": 0.0765, "maxIncome": -1 }
+    ],
+    "WY": []
+  },
+  "city": {
+    "NY": {
+      "NYC": [
+        { "rate": 0.03078, "maxIncome": 12000 },
+        { "rate": 0.03762, "maxIncome": 25000 },
+        { "rate": 0.03819, "maxIncome": 50000 },
+        { "rate": 0.03876, "maxIncome": -1 }
+      ],
+      "Yonkers (Nonresident)": [{ "rate": 0.005, "maxIncome": -1 }]
+    },
+    "PA": {
+      "Philadelphia": [{ "rate": 0.03735, "maxIncome": -1 }],
+      "Philadelphia (Nonresident)": [{ "rate": 0.03425, "maxIncome": -1 }],
+      "Pittsburgh": [{ "rate": 0.03, "maxIncome": -1 }],
+      "Allentown": [{ "rate": 0.01975, "maxIncome": -1 }],
+      "Harrisburg": [{ "rate": 0.02, "maxIncome": -1 }],
+      "Reading": [{ "rate": 0.036, "maxIncome": -1 }],
+      "Scranton": [{ "rate": 0.034, "maxIncome": -1 }]
+    },
+    "MD": {
+      "Baltimore": [{ "rate": 0.032, "maxIncome": -1 }],
+      "Anne Arundel County": [
+        { "rate": 0.027, "maxIncome": 50000 },
+        { "rate": 0.0294, "maxIncome": 400000 },
+        { "rate": 0.032, "maxIncome": -1 }
+      ],
+      "Baltimore County": [{ "rate": 0.032, "maxIncome": -1 }],
+      "Carroll County": [{ "rate": 0.0303, "maxIncome": -1 }],
+      "Charles County": [{ "rate": 0.0303, "maxIncome": -1 }],
+      "Dorchester County": [{ "rate": 0.033, "maxIncome": -1 }],
+      "Frederick County": [
+        { "rate": 0.0225, "maxIncome": 25000 },
+        { "rate": 0.0275, "maxIncome": 50000 },
+        { "rate": 0.0296, "maxIncome": 150000 },
+        { "rate": 0.032, "maxIncome": -1 }
+      ],
+      "Harford County": [{ "rate": 0.0306, "maxIncome": -1 }],
+      "Howard County": [{ "rate": 0.032, "maxIncome": -1 }],
+      "Kent County": [{ "rate": 0.033, "maxIncome": -1 }],
+      "Montgomery County": [{ "rate": 0.032, "maxIncome": -1 }],
+      "Prince George's County": [{ "rate": 0.032, "maxIncome": -1 }],
+      "Worcester County": [{ "rate": 0.0225, "maxIncome": -1 }]
+    },
+    "MO": {
+      "Kansas City": [{ "rate": 0.01, "maxIncome": -1 }],
+      "St. Louis": [{ "rate": 0.01, "maxIncome": -1 }]
+    },
+    "MI": {
+      "Detroit": [{ "rate": 0.024, "maxIncome": -1 }],
+      "Detroit (Nonresident)": [{ "rate": 0.012, "maxIncome": -1 }],
+      "Grand Rapids": [{ "rate": 0.015, "maxIncome": -1 }],
+      "Lansing": [{ "rate": 0.01, "maxIncome": -1 }]
+    },
+    "DE": {
+      "Wilmington": [{ "rate": 0.0125, "maxIncome": -1 }]
+    },
+    "OH": {
+      "Columbus": [{ "rate": 0.025, "maxIncome": -1 }],
+      "Cleveland": [{ "rate": 0.025, "maxIncome": -1 }],
+      "Cincinnati": [{ "rate": 0.018, "maxIncome": -1 }],
+      "Toledo": [{ "rate": 0.025, "maxIncome": -1 }],
+      "Akron": [{ "rate": 0.025, "maxIncome": -1 }],
+      "Dayton": [{ "rate": 0.025, "maxIncome": -1 }]
+    },
+    "KY": {
+      "Louisville": [{ "rate": 0.022, "maxIncome": -1 }],
+      "Louisville (Nonresident)": [{ "rate": 0.0145, "maxIncome": -1 }],
+      "Lexington": [{ "rate": 0.0225, "maxIncome": -1 }],
+      "Covington": [{ "rate": 0.0245, "maxIncome": -1 }]
+    },
+    "IN": {
+      "Indianapolis": [{ "rate": 0.0202, "maxIncome": -1 }],
+      "Allen County (Fort Wayne)": [{ "rate": 0.0159, "maxIncome": -1 }],
+      "Hamilton County": [{ "rate": 0.011, "maxIncome": -1 }],
+      "Lake County": [{ "rate": 0.015, "maxIncome": -1 }],
+      "Monroe County (Bloomington)": [{ "rate": 0.0214, "maxIncome": -1 }],
+      "St. Joseph County (South Bend)": [{ "rate": 0.0175, "maxIncome": -1 }],
+      "Tippecanoe County": [{ "rate": 0.0128, "maxIncome": -1 }],
+      "Vanderburgh County (Evansville)": [{ "rate": 0.0125, "maxIncome": -1 }]
+    },
+    "AL": {
+      "Birmingham": [{ "rate": 0.01, "maxIncome": -1 }],
+      "Bessemer": [{ "rate": 0.01, "maxIncome": -1 }],
+      "Gadsden": [{ "rate": 0.02, "maxIncome": -1 }],
+      "Macon County": [{ "rate": 0.01, "maxIncome": -1 }]
+    },
+    "OR": {
+      "Portland / Multnomah County": [
+        { "rate": 0, "maxIncome": 125000 },
+        { "rate": 0.025, "maxIncome": 250000 },
+        { "rate": 0.04, "maxIncome": -1 }
+      ]
+    }
+  },
+  "fica": {
+    "socialSecurityRate": 0.062,
+    "socialSecurityLimit": 184500,
+    "medicareRate": 0.0145,
+    "medicareAdditionalRate": 0.009,
+    "medicareAdditionalThresholds": {
+      "single": 200000,
+      "marriedJointly": 250000,
+      "marriedSeparately": 125000,
+      "headOfHousehold": 200000
+    }
+  },
+  "sdi": {
+    "CA": { "rate": 0.013, "maxWage": null, "maxContribution": null, "maxWeeklyDeduction": null },
+    "CO": { "rate": 0.0044, "maxWage": 184500, "maxContribution": 811.80, "maxWeeklyDeduction": null },
+    "CT": { "rate": 0.005, "maxWage": 184500, "maxContribution": 922.50, "maxWeeklyDeduction": null },
+    "DE": { "rate": 0.004, "maxWage": 184500, "maxContribution": 738.00, "maxWeeklyDeduction": null },
+    "HI": { "rate": 0.005, "maxWage": null, "maxContribution": null, "maxWeeklyDeduction": 7.50 },
+    "MA": { "rate": 0.0046, "maxWage": 184500, "maxContribution": 848.70, "maxWeeklyDeduction": null },
+    "ME": { "rate": 0.005, "maxWage": 184500, "maxContribution": 922.50, "maxWeeklyDeduction": null },
+    "MN": { "rate": 0.0044, "maxWage": 184500, "maxContribution": 811.80, "maxWeeklyDeduction": null },
+    "NJ": { "rate": 0.0042, "maxWage": 171100, "maxContribution": 718.62, "maxWeeklyDeduction": null },
+    "NY": { "rate": 0.00432, "maxWage": 95349, "maxContribution": 411.91, "maxWeeklyDeduction": null },
+    "OR": { "rate": 0.006, "maxWage": 184500, "maxContribution": 1107.00, "maxWeeklyDeduction": null },
+    "RI": { "rate": 0.011, "maxWage": 100000, "maxContribution": 1100, "maxWeeklyDeduction": null },
+    "WA": { "rate": 0.008072, "maxWage": 184500, "maxContribution": 1489.21, "maxWeeklyDeduction": null }
+  }
+}

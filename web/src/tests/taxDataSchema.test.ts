@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { TaxDataSchema } from "@/schemas/taxData";
 import defaultTaxData2025 from "@/data/tax-data-2025.json";
+import defaultTaxData2026 from "@/data/tax-data-2026.json";
 import defaultTaxData2027 from "@/data/tax-data-2027.json";
 
 describe("TaxData Zod Schema Validation", () => {
@@ -13,6 +14,20 @@ describe("TaxData Zod Schema Validation", () => {
         expect(result.data.year).toBe(2025);
         expect(result.data.federal).toBeDefined();
         expect(result.data.state).toBeDefined();
+      }
+    });
+
+    it("validates bundled 2026 tax data successfully", () => {
+      const result = TaxDataSchema.safeParse(defaultTaxData2026);
+
+      expect(result.success).toBe(true);
+      if (result.success) {
+        expect(result.data.year).toBe(2026);
+        expect(Object.keys(result.data.state)).toHaveLength(51);
+        expect(result.data.fica.socialSecurityLimit).toBe(184500);
+        expect(result.data.sdi.CA.rate).toBe(0.013);
+        expect(result.data.sdi.CA.maxWage).toBeNull();
+        expect(result.data.sdi.MD).toBeUndefined();
       }
     });
 

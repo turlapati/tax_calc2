@@ -6,7 +6,7 @@ A React + TypeScript web application that calculates the gross pre-tax income re
 
 - Calculate required gross income for multiple scenarios (up to 4)
 - Compare different work/residence state combinations
-- Federal income tax (2027 brackets, with 2025 selector)
+- Federal income tax (2027, 2026, and 2025 brackets selectable)
 - State income tax (all 50 states + DC)
 - City and county income tax (NYC, Philadelphia, Maryland & Indiana counties, Portland Metro/Multnomah, Ohio/Michigan/Kentucky cities, etc.)
 - FICA taxes (Social Security & Medicare)
@@ -102,7 +102,7 @@ TaxCalc/
 │   │   ├── services/       # Business logic
 │   │   ├── schemas/        # Zod validation schemas
 │   │   ├── types/          # TypeScript types
-│   │   └── data/           # Tax data JSON (2027 & 2025)
+│   │   └── data/           # Tax data JSON (2027, 2026 & 2025)
 │   ├── _headers            # Cloudflare security headers
 │   ├── _redirects          # SPA routing config
 │   └── wrangler.toml       # Cloudflare config
@@ -112,13 +112,13 @@ TaxCalc/
 
 ## Tax Data
 
-Tax brackets and rates default to the **2027** tax year (with **2025** also selectable). The data includes:
+Tax brackets and rates default to the **2027** tax year (with **2026** and **2025** selectable on the main page). The data includes:
 
-- Federal tax brackets for all filing statuses (IRS Rev. Proc. 2026-35)
+- Federal tax brackets for all filing statuses (2027 IRS Rev. Proc. 2026-35; 2026 IRS Rev. Proc. 2025-32; 2025)
 - State income tax rates for all 50 states + DC
 - City and county income tax rates (NYC, Philadelphia, Maryland & Indiana counties, Portland Metro/Multnomah, OH/MI/KY/MO/DE/AL localities)
-- FICA rates and 2027 Social Security wage base ($192,300)
-- SDI/PFML employee payroll tax rates (CA, CO, CT, DE, HI, MA, MD, ME, MN, NJ, NY, OR, RI, WA)
+- FICA rates and Social Security wage bases (2027: $192,300; 2026: $184,500)
+- SDI/PFML employee payroll tax rates (CA, CO, CT, DE, HI, MA, MD [2027+], ME, MN, NJ, NY, OR, RI, WA)
 
 ### Updating Tax Data
 

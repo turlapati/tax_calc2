@@ -144,10 +144,30 @@ describe("Tax Data Service", () => {
     });
   });
 
-  describe("2027 tax data and available years", () => {
-    it("returns 2027 and 2025 in getAvailableYears", async () => {
+  describe("2026 and 2027 tax data and available years", () => {
+    it("returns 2027, 2026, and 2025 in getAvailableYears", async () => {
       const years = await taxDataService.getAvailableYears();
-      expect(years).toEqual([2027, 2025]);
+      expect(years).toEqual([2027, 2026, 2025]);
+    });
+
+    it("loads verified 2026 tax data with official rates", async () => {
+      const data = await taxDataService.getTaxData(2026);
+
+      expect(data.year).toBe(2026);
+      expect(Object.keys(data.state)).toHaveLength(51);
+      expect(data.fica.socialSecurityLimit).toBe(184500);
+      expect(data.federal.single[0]).toEqual({ rate: 0.1, maxIncome: 12400 });
+      expect(data.state.CO).toEqual([{ rate: 0.044, maxIncome: -1 }]);
+      expect(data.state.NC).toEqual([{ rate: 0.0399, maxIncome: -1 }]);
+      expect(data.state.IN).toEqual([{ rate: 0.0295, maxIncome: -1 }]);
+      expect(data.city.MD["Montgomery County"]).toEqual([{ rate: 0.032, maxIncome: -1 }]);
+      expect(data.sdi.CA).toEqual({
+        rate: 0.013,
+        maxWage: null,
+        maxContribution: null,
+        maxWeeklyDeduction: null,
+      });
+      expect(data.sdi.MD).toBeUndefined();
     });
 
     it("loads verified 2027 tax data with updated rates", async () => {

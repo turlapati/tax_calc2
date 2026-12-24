@@ -235,6 +235,41 @@ describe("Tax Calculator", () => {
     });
   });
 
+  describe("2026 tax year calculations", () => {
+    it("applies 2026 uncapped 1.3% CA SDI, $184,500 SS wage base, CO 4.4% flat, and MD without FAMLI", async () => {
+      const taxData2026 = await taxDataService.getTaxData(2026);
+
+      const caResult = solveForGrossIncome(
+        300000,
+        createScenario("CA", "CA"),
+        "single",
+        taxData2026
+      );
+      expect(caResult.netIncome).toBeCloseTo(300000, 0);
+      expect(caResult.socialSecurityTax).toBeCloseTo(184500 * 0.062, 2);
+      expect(caResult.sdiTax).toBeCloseTo(caResult.grossPretaxIncome * 0.013, 1);
+
+      const coResult = solveForGrossIncome(
+        600000,
+        createScenario("CO", "CO"),
+        "single",
+        taxData2026
+      );
+      expect(coResult.netIncome).toBeCloseTo(600000, 0);
+      expect(coResult.stateTaxWork).toBeCloseTo(coResult.grossPretaxIncome * 0.044, 1);
+
+      const mdResult = solveForGrossIncome(
+        150000,
+        createScenario("MD", "MD", "Montgomery County"),
+        "single",
+        taxData2026
+      );
+      expect(mdResult.netIncome).toBeCloseTo(150000, 0);
+      expect(mdResult.cityTax).toBeCloseTo(mdResult.grossPretaxIncome * 0.032, 1);
+      expect(mdResult.sdiTax).toBe(0); // MD FAMLI starts Jan 1, 2027
+    });
+  });
+
   describe("2027 tax year calculations", () => {
     it("applies 2027 uncapped 1.4% CA SDI and $192,300 SS wage base", async () => {
       const taxData2027 = await taxDataService.getTaxData(2027);
