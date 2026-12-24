@@ -5,7 +5,7 @@ import type {
   ScenarioInputs,
   CalculationResult,
 } from "@/types/tax";
-import { taxDataService } from "@/services/taxDataService";
+import { taxDataService, DEFAULT_TAX_YEAR } from "@/services/taxDataService";
 import { solveForGrossIncome } from "@/services/taxCalculator";
 import { useUrlState } from "@/hooks/useUrlState";
 
@@ -42,6 +42,8 @@ function createScenarioFromPrevious(previous: ScenarioInputs): ScenarioInputs {
 }
 
 export function useTaxCalculator() {
+  const [taxYear, setTaxYearState] = useState<number>(DEFAULT_TAX_YEAR);
+  const [availableYears, setAvailableYears] = useState<number[]>([DEFAULT_TAX_YEAR]);
   const [taxData, setTaxData] = useState<TaxData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -55,19 +57,62 @@ export function useTaxCalculator() {
   const [calculating, setCalculating] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+    async function loadYears() {
+      try {
+        const years = await taxDataService.getAvailableYears();
+        if (!cancelled && years.length > 0) {
+          setAvailableYears(years);
+        }
+      } catch {
+        // Keep default year if listing years fails
+      }
+    }
+    loadYears();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
     async function loadTaxData() {
       try {
         setLoading(true);
-        const data = await taxDataService.getTaxData(2025);
+        const data = await taxDataService.getTaxData(taxYear);
+        if (cancelled) return;
         setTaxData(data);
+        setScenarios((prev) =>
+          prev.map((s) => {
+            if (
+              s.workCity !== "N/A" &&
+              !(data.city[s.workState] && s.workCity in data.city[s.workState])
+            ) {
+              return { ...s, workCity: "N/A" };
+            }
+            return s;
+          })
+        );
         setError(null);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to load tax data");
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load tax data");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
     loadTaxData();
+    return () => {
+      cancelled = true;
+    };
+  }, [taxYear]);
+
+  const setTaxYear = useCallback((year: number) => {
+    setTaxYearState(year);
+    setResults([]);
   }, []);
 
   const scenariosContainerRef = useRef<HTMLDivElement | null>(null);
@@ -215,6 +260,9 @@ export function useTaxCalculator() {
   );
 
   return {
+    taxYear,
+    setTaxYear,
+    availableYears,
     taxData,
     loading,
     error,

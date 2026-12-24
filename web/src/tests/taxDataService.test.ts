@@ -143,4 +143,33 @@ describe("Tax Data Service", () => {
       expect(txCities.length).toBe(0);
     });
   });
+
+  describe("2027 tax data and available years", () => {
+    it("returns 2027 and 2025 in getAvailableYears", async () => {
+      const years = await taxDataService.getAvailableYears();
+      expect(years).toEqual([2027, 2025]);
+    });
+
+    it("loads verified 2027 tax data with updated rates", async () => {
+      const data = await taxDataService.getTaxData(2027);
+
+      expect(data.year).toBe(2027);
+      expect(Object.keys(data.state)).toHaveLength(51);
+      expect(data.fica.socialSecurityLimit).toBe(192300);
+      expect(data.federal.single[0]).toEqual({ rate: 0.1, maxIncome: 12800 });
+      expect(data.state.CO).toHaveLength(6);
+      expect(data.state.NC).toEqual([{ rate: 0.0349, maxIncome: -1 }]);
+      expect(data.state.IN).toEqual([{ rate: 0.029, maxIncome: -1 }]);
+      expect(data.city.PA.Philadelphia).toEqual([{ rate: 0.03735, maxIncome: -1 }]);
+      expect(data.city.MD["Montgomery County"]).toHaveLength(3);
+      expect(data.city.OR["Portland / Multnomah County"]).toHaveLength(3);
+      expect(data.sdi.CA).toEqual({
+        rate: 0.014,
+        maxWage: null,
+        maxContribution: null,
+        maxWeeklyDeduction: null,
+      });
+      expect(data.sdi.MD.rate).toBe(0.0045);
+    });
+  });
 });

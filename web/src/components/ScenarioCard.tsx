@@ -114,7 +114,7 @@ export const ScenarioCard = memo(function ScenarioCard({
 
         {hasCities && (
           <Select
-            label="Work City"
+            label="Work City / County"
             options={cityOptions}
             value={scenario.workCity}
             onChange={(e) =>

@@ -24,6 +24,9 @@ const FILING_STATUS_OPTIONS = [
 
 function App() {
   const {
+    taxYear,
+    setTaxYear,
+    availableYears,
     taxData,
     loading,
     error,
@@ -45,6 +48,11 @@ function App() {
     copyShareableUrl,
     applyPreset,
   } = useTaxCalculator();
+
+  const taxYearOptions = availableYears.map((year) => ({
+    value: String(year),
+    label: String(year),
+  }));
 
   const resultsRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
@@ -113,7 +121,7 @@ function App() {
                   Post-Tax Income Calculator
                 </h1>
                 <p className="text-sm text-muted-foreground mt-0.5">
-                  2025 Tax Year Estimates
+                  {taxData.year} Tax Year Estimates
                 </p>
               </div>
             </div>
@@ -158,7 +166,7 @@ function App() {
 
         <Card className="mb-6">
           <CardContent className="pt-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
               <Input
                 label="Desired Annual Post-Tax Income"
                 prefix="$"
@@ -175,6 +183,12 @@ function App() {
                 options={FILING_STATUS_OPTIONS}
                 value={filingStatus}
                 onChange={(e) => setFilingStatus(e.target.value as FilingStatus)}
+              />
+              <Select
+                label="Tax Year"
+                options={taxYearOptions}
+                value={String(taxYear)}
+                onChange={(e) => setTaxYear(Number(e.target.value))}
               />
             </div>
             <PresetScenarios onApplyPreset={applyPreset} />
@@ -261,12 +275,13 @@ function App() {
                 scenarios={scenarios}
                 desiredIncome={desiredIncome}
                 filingStatus={filingStatus}
+                taxYear={taxData.year}
               />
             </Suspense>
 
             <div className="mt-6 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl">
               <p className="text-sm text-amber-800 dark:text-amber-200">
-                <strong>Disclaimer:</strong> Estimates based on simplified 2025 rules. Does not include
+                <strong>Disclaimer:</strong> Estimates based on simplified {taxData.year} rules. Does not include
                 all deductions/credits. Consult a tax professional for accurate advice.
               </p>
             </div>

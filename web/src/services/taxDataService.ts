@@ -1,6 +1,9 @@
 import type { TaxData } from "@/types/tax";
 import { TaxDataSchema } from "@/schemas/taxData";
 import defaultTaxData2025 from "@/data/tax-data-2025.json";
+import defaultTaxData2027 from "@/data/tax-data-2027.json";
+
+export const DEFAULT_TAX_YEAR = 2027;
 
 const CACHE_KEY_PREFIX = "tax-data-";
 const CACHE_EXPIRY_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -48,9 +51,8 @@ class LocalTaxDataProvider implements TaxDataProvider {
   }
 
   async getAvailableYears(): Promise<number[]> {
-    // For now, only 2025 is available
-    // Future: fetch from remote or scan bundled files
-    return [2025];
+    // Bundled years ordered newest first
+    return [2027, 2025];
   }
 
   clearCache(): void {
@@ -124,6 +126,7 @@ class LocalTaxDataProvider implements TaxDataProvider {
   private getBundledData(year: number): TaxData {
     // Map of bundled data files
     const bundledDataMap: Record<number, unknown> = {
+      2027: defaultTaxData2027,
       2025: defaultTaxData2025,
     };
 

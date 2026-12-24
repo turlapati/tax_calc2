@@ -234,4 +234,39 @@ describe("Tax Calculator", () => {
       expect(result.netIncome).toBeCloseTo(calculatedNet, 2);
     });
   });
+
+  describe("2027 tax year calculations", () => {
+    it("applies 2027 uncapped 1.4% CA SDI and $192,300 SS wage base", async () => {
+      const taxData2027 = await taxDataService.getTaxData(2027);
+      const scenario = createScenario("CA", "CA");
+      const result = solveForGrossIncome(300000, scenario, "single", taxData2027);
+
+      expect(result.netIncome).toBeCloseTo(300000, 0);
+      expect(result.socialSecurityTax).toBeCloseTo(192300 * 0.062, 2);
+      expect(result.sdiTax).toBeCloseTo(result.grossPretaxIncome * 0.014, 1);
+    });
+
+    it("applies 2027 CO graduated brackets and MD Montgomery County brackets", async () => {
+      const taxData2027 = await taxDataService.getTaxData(2027);
+
+      const coResult = solveForGrossIncome(
+        600000,
+        createScenario("CO", "CO"),
+        "single",
+        taxData2027
+      );
+      expect(coResult.netIncome).toBeCloseTo(600000, 0);
+      expect(coResult.stateTaxWork / coResult.grossPretaxIncome).toBeGreaterThan(0.044);
+
+      const mdResult = solveForGrossIncome(
+        150000,
+        createScenario("MD", "MD", "Montgomery County"),
+        "single",
+        taxData2027
+      );
+      expect(mdResult.netIncome).toBeCloseTo(150000, 0);
+      expect(mdResult.cityTax).toBeGreaterThan(0);
+      expect(mdResult.sdiTax).toBeGreaterThan(0); // MD FAMLI starts Jan 1, 2027
+    });
+  });
 });

@@ -328,13 +328,28 @@ describe("ExportResults Component", () => {
       expect(screen.getByText("2")).toBeInTheDocument();
     });
 
-    it("shows tax year", () => {
+    it("shows default 2027 tax year", () => {
       render(
         <ExportResults
           results={mockResults}
           scenarios={mockScenarios}
           desiredIncome={92000}
           filingStatus="single"
+        />
+      );
+
+      expect(screen.getByText("Tax Year:")).toBeInTheDocument();
+      expect(screen.getByText("2027")).toBeInTheDocument();
+    });
+
+    it("shows custom tax year when provided", () => {
+      render(
+        <ExportResults
+          results={mockResults}
+          scenarios={mockScenarios}
+          desiredIncome={92000}
+          filingStatus="single"
+          taxYear={2025}
         />
       );
 

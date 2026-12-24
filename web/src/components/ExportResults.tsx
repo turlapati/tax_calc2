@@ -10,6 +10,7 @@ interface ExportResultsProps {
   scenarios: ScenarioInputs[];
   desiredIncome: number;
   filingStatus: FilingStatus;
+  taxYear?: number;
 }
 
 const FILING_STATUS_LABELS: Record<FilingStatus, string> = {
@@ -24,6 +25,7 @@ export const ExportResults = memo(function ExportResults({
   scenarios,
   desiredIncome,
   filingStatus,
+  taxYear = 2027,
 }: ExportResultsProps) {
   const [generatingPdf, setGeneratingPdf] = useState(false);
 
@@ -31,7 +33,7 @@ export const ExportResults = memo(function ExportResults({
     setGeneratingPdf(true);
     try {
       const { generatePDF } = await import("@/lib/pdfGenerator");
-      await generatePDF({ results, desiredIncome, filingStatus });
+      await generatePDF({ results, desiredIncome, filingStatus, taxYear });
     } catch (error) {
       console.error("Failed to generate PDF:", error);
     } finally {
@@ -81,6 +83,7 @@ export const ExportResults = memo(function ExportResults({
     const inputSummary = [
       "",
       "Input Summary",
+      `Tax Year,${taxYear}`,
       `Desired Post-Tax Income,${desiredIncome}`,
       `Filing Status,${FILING_STATUS_LABELS[filingStatus]}`,
       "",
@@ -205,7 +208,7 @@ export const ExportResults = memo(function ExportResults({
             <div>
               <span className="text-slate-500 dark:text-slate-400">Tax Year:</span>
               <span className="ml-2 font-medium text-slate-900 dark:text-slate-100">
-                2025
+                {taxYear}
               </span>
             </div>
           </div>

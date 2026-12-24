@@ -10,7 +10,8 @@ const FILING_STATUS_LABELS: Record<FilingStatus, string> = {
   headOfHousehold: "Head of Household",
 };
 
-const DISCLAIMER_TEXT = `DISCLAIMER: Estimates based on simplified 2025 tax rules. Does not include standard/itemized deductions, tax credits, AMT, NIIT, or self-employment tax. Assumes W-2 income only. Consult a tax professional for accurate advice.`;
+const getDisclaimerText = (taxYear: number) =>
+  `DISCLAIMER: Estimates based on simplified ${taxYear} tax rules. Does not include standard/itemized deductions, tax credits, AMT, NIIT, or self-employment tax. Assumes W-2 income only. Consult a tax professional for accurate advice.`;
 
 async function captureChart(selector: string): Promise<string | null> {
   const chartElement = document.querySelector(`[data-chart-container="${selector}"]`) as HTMLElement;
@@ -47,12 +48,14 @@ export interface PDFGeneratorParams {
   results: CalculationResult[];
   desiredIncome: number;
   filingStatus: FilingStatus;
+  taxYear?: number;
 }
 
 export async function generatePDF({
   results,
   desiredIncome,
   filingStatus,
+  taxYear = 2027,
 }: PDFGeneratorParams): Promise<void> {
   const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   
@@ -70,14 +73,14 @@ export async function generatePDF({
     pdf.text("Post-Tax Income Calculator", margin, 11);
     pdf.setFontSize(9);
     pdf.setFont("helvetica", "normal");
-    pdf.text(`Tax Year 2025 | ${new Date().toLocaleDateString()}`, pageWidth - margin, 11, { align: "right" });
+    pdf.text(`Tax Year ${taxYear} | ${new Date().toLocaleDateString()}`, pageWidth - margin, 11, { align: "right" });
     pdf.setTextColor(0, 0, 0);
   };
   
   const addFooter = (pageNum: number, totalPages: number) => {
     pdf.setFontSize(6);
     pdf.setTextColor(120, 120, 120);
-    const lines = pdf.splitTextToSize(DISCLAIMER_TEXT, contentWidth);
+    const lines = pdf.splitTextToSize(getDisclaimerText(taxYear), contentWidth);
     pdf.text(lines, margin, pageHeight - 12);
     pdf.text(`Page ${pageNum} of ${totalPages}`, pageWidth - margin, pageHeight - 5, { align: "right" });
     pdf.setTextColor(0, 0, 0);

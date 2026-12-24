@@ -6,11 +6,11 @@ A React + TypeScript web application that calculates the gross pre-tax income re
 
 - Calculate required gross income for multiple scenarios (up to 4)
 - Compare different work/residence state combinations
-- Federal income tax (2025 brackets)
+- Federal income tax (2027 brackets, with 2025 selector)
 - State income tax (all 50 states + DC)
-- City/local income tax (NYC, etc.)
+- City and county income tax (NYC, Philadelphia, Maryland & Indiana counties, Portland Metro/Multnomah, Ohio/Michigan/Kentucky cities, etc.)
 - FICA taxes (Social Security & Medicare)
-- State Disability Insurance (SDI/PFML)
+- State Disability Insurance & Paid Family Leave (SDI/PFML)
 - Pre-tax benefit deductions (401k, HSA, FSA, health insurance, etc.)
 - Multiple filing statuses (Single, Married Filing Jointly, etc.)
 
@@ -25,7 +25,7 @@ npm run dev
 ## Additional Features
 
 - Visual comparison charts (stacked bar + pie)
-- Export results (CSV/image)
+- Export results (CSV/PDF)
 - Share scenarios via URL
 - Preset scenario templates
 - Dark/light theme (dark by default)
@@ -100,7 +100,7 @@ TaxCalc/
 │   │   ├── services/       # Business logic
 │   │   ├── schemas/        # Zod validation schemas
 │   │   ├── types/          # TypeScript types
-│   │   └── data/           # Tax data JSON
+│   │   └── data/           # Tax data JSON (2027 & 2025)
 │   ├── _headers            # Cloudflare security headers
 │   ├── _redirects          # SPA routing config
 │   └── wrangler.toml       # Cloudflare config
@@ -110,24 +110,24 @@ TaxCalc/
 
 ## Tax Data
 
-Tax brackets and rates are based on 2025 tax year estimates. The data includes:
+Tax brackets and rates default to the **2027** tax year (with **2025** also selectable). The data includes:
 
-- Federal tax brackets for all filing statuses
+- Federal tax brackets for all filing statuses (IRS Rev. Proc. 2026-35)
 - State income tax rates for all 50 states + DC
-- City income tax rates (NYC, Yonkers, etc.)
-- FICA rates and wage bases
-- SDI/PFML rates for applicable states (CA, NY, NJ, etc.)
+- City and county income tax rates (NYC, Philadelphia, Maryland & Indiana counties, Portland Metro/Multnomah, OH/MI/KY/MO/DE/AL localities)
+- FICA rates and 2027 Social Security wage base ($192,300)
+- SDI/PFML employee payroll tax rates (CA, CO, CT, DE, HI, MA, MD, ME, MN, NJ, NY, OR, RI, WA)
 
 ### Updating Tax Data
 
-1. Edit `web/src/data/tax-data-2025.json`
-2. Rebuild and deploy
+1. Edit `web/src/data/tax-data-2027.json` (or add a new `tax-data-<year>.json` and register it in `web/src/services/taxDataService.ts`)
+2. Run `npm run test:run`, rebuild, and deploy
 
 ### Remote Updates (Optional)
 
-1. Host JSON files on a CDN (e.g., `https://cdn.example.com/tax-data-2025.json`)
+1. Host JSON files on a CDN / R2 bucket (e.g., `https://cdn.example.com/tax-data-2027.json`)
 2. Set environment variable: `VITE_TAX_DATA_URL=https://cdn.example.com`
-3. App will fetch and cache remote data with 24-hour expiry
+3. App will fetch, Zod-validate, and cache remote data with 24-hour expiry (falling back to bundled JSON on error)
 
 ## Keyboard Shortcuts
 
@@ -138,7 +138,7 @@ Tax brackets and rates are based on 2025 tax year estimates. The data includes:
 
 ## Disclaimer
 
-This calculator provides estimates based on simplified 2025 tax rules. It does not include all possible deductions, credits, or special circumstances. Consult a qualified tax professional for accurate tax advice.
+This calculator provides estimates based on simplified tax rules. It does not include all possible deductions, credits, or special circumstances. Consult a qualified tax professional for accurate tax advice.
 
 ## License
 
