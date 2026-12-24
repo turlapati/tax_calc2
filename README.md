@@ -81,7 +81,7 @@ npm run build
 npx wrangler deploy
 ```
 
-The `wrangler.toml` configures SPA routing (serves `index.html` for unmatched routes).
+The `wrangler.toml` configures SPA routing (serves `index.html` for unmatched routes). Configure your custom subdomain in the **Cloudflare Dashboard** (*Workers & Pages → Settings → Domains & Routes → Custom Domain*) rather than committing domain names or credentials to the repository.
 
 ### Environment Variables (Optional)
 
@@ -93,6 +93,8 @@ The `wrangler.toml` configures SPA routing (serves `index.html` for unmatched ro
 
 ```
 TaxCalc/
+├── docs/
+│   └── next-steps.md       # Deployment & tax-data maintenance roadmap
 ├── web/                    # React application
 │   ├── src/
 │   │   ├── components/     # UI components
